@@ -591,9 +591,20 @@
       background: var(--bg-page);
     }
 
+    .admin-preview {
+      width: 92px;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-muted);
+      margin-top: 10px;
+      display: none;
+    }
+
     .admin-output {
       width: 100%;
-      min-height: 150px;
+      min-height: 165px;
       padding: 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -612,7 +623,7 @@
         <span class="brand-sub">Elegância &amp; Brilho Diário</span>
       </a>
       <div class="nav-actions">
-        <button type="button" class="btn" id="open-admin-btn" style="display: none;">Gerenciar</button>
+        <button type="button" class="btn" id="open-admin-btn">Gerenciar</button>
         <button type="button" class="btn btn-gold" id="open-cart-btn">
           Sacola <span class="badge-count" id="cart-count">0</span>
         </button>
@@ -652,9 +663,11 @@
 
     <div class="grid" id="products-grid"></div>
 
-    <section class="admin-section" id="admin-panel" aria-label="Gerenciar catálogo">
-      <h2 class="brand-font" style="font-size: 1.7rem;">Gerenciar Catálogo (Desativado para clientes)</h2>
-      <p style="color: var(--text-soft); font-size: 0.9rem;">Gere o bloco para colar no CATALOG_PRODUCTS após subir a foto no GitHub.</p>
+    <section class="admin-section enabled" id="admin-panel" aria-label="Gerenciar catálogo">
+      <h2 class="brand-font" style="font-size: 1.7rem;">Gerenciar Catálogo (Ativo)</h2>
+      <p style="color: var(--text-soft); font-size: 0.9rem;">
+        Envie a foto na raiz do GitHub, informe o nome exato do arquivo (ou escolha uma foto para conferir) e gere o bloco para colar no <code>CATALOG_PRODUCTS</code>.
+      </p>
       <div class="admin-grid">
         <input type="text" id="admin-name" placeholder="Nome da peça" />
         <select id="admin-category">
@@ -666,8 +679,14 @@
         </select>
         <input type="number" id="admin-price" step="0.01" placeholder="Preço (ex.: 80.00)" />
         <input type="text" id="admin-image" placeholder="Arquivo (ex.: brinco-tres-pedras.jpeg)" />
+        <input type="text" id="admin-desc" placeholder="Descrição curta da peça" />
+        <input type="file" id="admin-file" accept="image/*" />
       </div>
-      <button type="button" class="btn btn-gold" id="admin-generate-btn">Gerar Bloco</button>
+      <img id="admin-preview" class="admin-preview" alt="Pré-visualização da foto" />
+      <div class="nav-actions" style="margin-top: 12px;">
+        <button type="button" class="btn btn-gold" id="admin-generate-btn">Gerar Bloco</button>
+        <button type="button" class="btn" id="admin-copy-btn">Copiar Bloco</button>
+      </div>
       <textarea class="admin-output" id="admin-output" readonly></textarea>
     </section>
   </main>
@@ -713,7 +732,7 @@
   </div>
 
   <script>
-    const ADMIN_ENABLED = false;
+    const ADMIN_ENABLED = true;
     const STORE_WHATSAPP = "5566996895835";
     const CART_KEY = "clau_semijoias_cart_v1";
 
@@ -1020,32 +1039,68 @@
       if (ADMIN_ENABLED && adminBtn) {
         adminBtn.style.display = "inline-flex";
         adminBtn.addEventListener("click", function () {
-          if (adminPanel) adminPanel.classList.toggle("enabled");
+          if (adminPanel) {
+            adminPanel.classList.toggle("enabled");
+            adminPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      }
+
+      const fileInput = document.getElementById("admin-file");
+      const imgInput = document.getElementById("admin-image");
+      const previewEl = document.getElementById("admin-preview");
+      if (fileInput) {
+        fileInput.addEventListener("change", function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (imgInput && !imgInput.value.trim()) {
+            imgInput.value = file.name;
+          }
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            if (previewEl && ev.target && ev.target.result) {
+              previewEl.src = String(ev.target.result);
+              previewEl.style.display = "block";
+            }
+          };
+          reader.readAsDataURL(file);
         });
       }
 
       const genBtn = document.getElementById("admin-generate-btn");
+      const output = document.getElementById("admin-output");
       if (genBtn) {
         genBtn.addEventListener("click", function () {
           const nameVal = (document.getElementById("admin-name").value || "Nova Peça").trim();
           const catVal = document.getElementById("admin-category").value || "Brincos";
           const priceVal = Number(document.getElementById("admin-price").value || 0).toFixed(1);
           const imgVal = (document.getElementById("admin-image").value || "foto-nova.jpeg").trim();
+          const descVal = (document.getElementById("admin-desc").value || "Peça selecionada da Clau Semijoias.").trim();
           const slug = nameVal.toLowerCase().replace(/[^a-z0-9]+/g, "-");
           const nextIndex = Object.keys(CATALOG_PRODUCTS).length;
-          const output = document.getElementById("admin-output");
           if (output) {
             output.value =
-              "item" + nextIndex + ": {\n" +
-              "  id: \"p-" + slug + "\",\n" +
-              "  name: \"" + nameVal + "\",\n" +
-              "  category: \"" + catVal + "\",\n" +
-              "  price: " + priceVal + ",\n" +
-              "  description: \"Peça selecionada da Clau Semijoias.\",\n" +
-              "  image: \"" + imgVal + "\",\n" +
-              "  fallbackImage: \"\"\n" +
-              "}";
+              ",\n      item" + nextIndex + ": {\n" +
+              "        id: \"p-" + slug + "\",\n" +
+              "        name: \"" + nameVal + "\",\n" +
+              "        category: \"" + catVal + "\",\n" +
+              "        price: " + priceVal + ",\n" +
+              "        description: \"" + descVal + "\",\n" +
+              "        image: \"" + imgVal + "\",\n" +
+              "        fallbackImage: \"\"\n" +
+              "      }";
           }
+        });
+      }
+
+      const copyBtn = document.getElementById("admin-copy-btn");
+      if (copyBtn && output) {
+        copyBtn.addEventListener("click", function () {
+          if (!output.value) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(output.value).catch(function () {});
+          }
+          output.select();
         });
       }
 
@@ -1102,4 +1157,4 @@
     });
   </script>
 </body>
-</html>
+</html> 
