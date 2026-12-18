@@ -177,7 +177,7 @@
         Envie a foto na raiz do GitHub, informe o nome exato do arquivo e gere o bloco para colar no catálogo.
       </p>
       <div class="admin-grid">
-        <input type="text" id="admin-name" placeholder="Nome da peça" />
+        <input type="text" id="admin-name" placeholder="Nome / modelo da peça" />
         <select id="admin-category">
           <option value="Brincos">Brincos</option>
           <option value="Colares">Colares</option>
@@ -185,9 +185,9 @@
           <option value="Pulseiras">Pulseiras</option>
           <option value="Conjuntos">Conjuntos</option>
         </select>
-        <input type="number" id="admin-price" step="0.01" placeholder="Preço (ex.: 80.00)" />
-        <input type="text" id="admin-image" placeholder="Arquivo (ex.: IMG_5531.jpeg)" />
-        <input type="text" id="admin-desc" placeholder="Descrição curta da peça" />
+        <input type="number" id="admin-price" step="0.01" placeholder="Preço (ex.: 120.00)" />
+        <input type="text" id="admin-image" placeholder="Arquivo (ex.: IMG_5537.jpeg)" />
+        <input type="text" id="admin-desc" placeholder="Descrição / modelo da peça" />
         <input type="file" id="admin-file" accept="image/*" />
       </div>
       <img id="admin-preview" class="admin-preview" alt="Pré-visualização da foto" />
@@ -238,21 +238,39 @@
 
     const CATALOG_PRODUCTS = {
       item0: {
-        id: "p-colar-bola-prata",
-        name: "Colar de Bola Prata",
+        id: "p-peca-5537",
+        name: "Modelo 5537 (Colar)",
         category: "Colares",
-        price: 120.0,
-        description: "Corrente delicada com pingente esférico prateado, brilho discreto e elegante para o dia a dia.",
-        image: "788f169c-2bbf-4c4d-86ef-6df5c79458f9.jpeg",
-        fallbackImage: "foto1.jpg"
+        price: 220.0,
+        description: "Arquivo IMG_5537.jpeg — peça selecionada da Clau Semijoias.",
+        image: "IMG_5537.jpeg",
+        fallbackImage: ""
       },
       item1: {
-        id: "p-brinco-tres-pedras",
-        name: "Brinco Três Pedras Dourado",
+        id: "p-peca-5536",
+        name: "Modelo 5536 (Brinco)",
         category: "Brincos",
-        price: 80.0,
-        description: "Brinco longo dourado com pedras verde, rosa e azul-turquesa e contorno brilhante.",
-        image: "IMG_5531.jpeg",
+        price: 140.0,
+        description: "Arquivo IMG_5536.jpeg — peça selecionada da Clau Semijoias.",
+        image: "IMG_5536.jpeg",
+        fallbackImage: ""
+      },
+      item2: {
+        id: "p-brinco-coracao-gota",
+        name: "Brinco Coração e Gota Prata",
+        category: "Brincos",
+        price: 120.0,
+        description: "Brinco longo prateado com pedra em coração no topo, detalhe central brilhante e pingente em gota.",
+        image: "36402A27-E23F-4D00-BD50-60FE9EA830EA.jpeg",
+        fallbackImage: ""
+      },
+      item3: {
+        id: "p-brinco-cascata-gotas",
+        name: "Brinco Cascata de Gotas Prata",
+        category: "Brincos",
+        price: 240.0,
+        description: "Brinco longo estilo cascata em camadas de pedras transparentes com acabamento prateado.",
+        image: "F476FFD9-645D-424B-B56A-EEAFAFAD15FF.jpeg",
         fallbackImage: ""
       }
     };
@@ -391,7 +409,7 @@
           const nameVal = (document.getElementById("admin-name").value || "Nova Peça").trim();
           const catVal = document.getElementById("admin-category").value || "Brincos";
           const priceVal = Number(document.getElementById("admin-price").value || 0).toFixed(1);
-          const imgVal = (document.getElementById("admin-image").value || "IMG_5531.jpeg").trim();
+          const imgVal = (document.getElementById("admin-image").value || "IMG_5537.jpeg").trim();
           const descVal = (document.getElementById("admin-desc").value || "Peça selecionada da Clau Semijoias.").trim();
           const slug = nameVal.toLowerCase().replace(/[^a-z0-9]+/g, "-");
           output.value = ",\n      item" + Object.keys(CATALOG_PRODUCTS).length + ": {\n        id: \"p-" + slug + "\",\n        name: \"" + nameVal + "\",\n        category: \"" + catVal + "\",\n        price: " + priceVal + ",\n        description: \"" + descVal + "\",\n        image: \"" + imgVal + "\",\n        fallbackImage: \"\"\n      }";
