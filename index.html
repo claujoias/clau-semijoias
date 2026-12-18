@@ -561,6 +561,47 @@
       border-radius: 10px;
       background: var(--bg-muted);
     }
+
+    .admin-section {
+      display: none;
+      margin-top: 28px;
+      padding: 22px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .admin-section.enabled {
+      display: block;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .admin-grid input,
+    .admin-grid select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+    }
+
+    .admin-output {
+      width: 100%;
+      min-height: 150px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      font-family: monospace;
+      font-size: 0.82rem;
+      margin-top: 12px;
+    }
   </style>
 </head>
 <body>
@@ -571,6 +612,7 @@
         <span class="brand-sub">Elegância &amp; Brilho Diário</span>
       </a>
       <div class="nav-actions">
+        <button type="button" class="btn" id="open-admin-btn" style="display: none;">Gerenciar</button>
         <button type="button" class="btn btn-gold" id="open-cart-btn">
           Sacola <span class="badge-count" id="cart-count">0</span>
         </button>
@@ -609,6 +651,25 @@
     </div>
 
     <div class="grid" id="products-grid"></div>
+
+    <section class="admin-section" id="admin-panel" aria-label="Gerenciar catálogo">
+      <h2 class="brand-font" style="font-size: 1.7rem;">Gerenciar Catálogo (Desativado para clientes)</h2>
+      <p style="color: var(--text-soft); font-size: 0.9rem;">Gere o bloco para colar no CATALOG_PRODUCTS após subir a foto no GitHub.</p>
+      <div class="admin-grid">
+        <input type="text" id="admin-name" placeholder="Nome da peça" />
+        <select id="admin-category">
+          <option value="Brincos">Brincos</option>
+          <option value="Colares">Colares</option>
+          <option value="Anéis">Anéis</option>
+          <option value="Pulseiras">Pulseiras</option>
+          <option value="Conjuntos">Conjuntos</option>
+        </select>
+        <input type="number" id="admin-price" step="0.01" placeholder="Preço (ex.: 80.00)" />
+        <input type="text" id="admin-image" placeholder="Arquivo (ex.: brinco-tres-pedras.jpeg)" />
+      </div>
+      <button type="button" class="btn btn-gold" id="admin-generate-btn">Gerar Bloco</button>
+      <textarea class="admin-output" id="admin-output" readonly></textarea>
+    </section>
   </main>
 
   <footer>
@@ -652,6 +713,7 @@
   </div>
 
   <script>
+    const ADMIN_ENABLED = false;
     const STORE_WHATSAPP = "5566996895835";
     const CART_KEY = "clau_semijoias_cart_v1";
 
@@ -678,7 +740,7 @@
         price: 80.0,
         description: "Brinco longo dourado com pedras verde, rosa e azul-turquesa e contorno brilhante.",
         image: "brinco-tres-pedras.jpeg",
-        fallbackImage: "788f169c-2bbf-4c4d-86ef-6df5c79458f9.jpeg"
+        fallbackImage: ""
       }
     };
 
@@ -953,6 +1015,40 @@
     window.changeCartQty = changeCartQty;
 
     document.addEventListener("DOMContentLoaded", function () {
+      const adminBtn = document.getElementById("open-admin-btn");
+      const adminPanel = document.getElementById("admin-panel");
+      if (ADMIN_ENABLED && adminBtn) {
+        adminBtn.style.display = "inline-flex";
+        adminBtn.addEventListener("click", function () {
+          if (adminPanel) adminPanel.classList.toggle("enabled");
+        });
+      }
+
+      const genBtn = document.getElementById("admin-generate-btn");
+      if (genBtn) {
+        genBtn.addEventListener("click", function () {
+          const nameVal = (document.getElementById("admin-name").value || "Nova Peça").trim();
+          const catVal = document.getElementById("admin-category").value || "Brincos";
+          const priceVal = Number(document.getElementById("admin-price").value || 0).toFixed(1);
+          const imgVal = (document.getElementById("admin-image").value || "foto-nova.jpeg").trim();
+          const slug = nameVal.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+          const nextIndex = Object.keys(CATALOG_PRODUCTS).length;
+          const output = document.getElementById("admin-output");
+          if (output) {
+            output.value =
+              "item" + nextIndex + ": {\n" +
+              "  id: \"p-" + slug + "\",\n" +
+              "  name: \"" + nameVal + "\",\n" +
+              "  category: \"" + catVal + "\",\n" +
+              "  price: " + priceVal + ",\n" +
+              "  description: \"Peça selecionada da Clau Semijoias.\",\n" +
+              "  image: \"" + imgVal + "\",\n" +
+              "  fallbackImage: \"\"\n" +
+              "}";
+          }
+        });
+      }
+
       const footerWa = document.getElementById("footer-whatsapp-link");
       if (footerWa) footerWa.href = buildWhatsAppUrl("Olá Clau Semijoias! Preciso de atendimento.");
 
