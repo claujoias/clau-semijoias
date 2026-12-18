@@ -320,3 +320,701 @@
       background: rgba(255, 255, 255, 0.92);
       color: var(--text-main);
       font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .card-price {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-bottom: 12px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .card-actions .btn {
+      flex: 1;
+      padding: 9px 12px;
+      font-size: 0.83rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-soft);
+    }
+
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--text-soft);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 60;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 100%;
+      max-width: 410px;
+      height: 100vh;
+      background: var(--bg-surface);
+      z-index: 70;
+      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.14);
+      display: flex;
+      flex-direction: column;
+      transition: right 0.25s ease;
+    }
+
+    .drawer.open {
+      right: 0;
+    }
+
+    .drawer-header,
+    .drawer-footer {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border);
+      border-bottom: none;
+      background: var(--bg-page);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-page);
+    }
+
+    .cart-item img {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .cart-item-price {
+      font-size: 0.84rem;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      font-weight: 700;
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .fallback-link {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      word-break: break-all;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.52);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .detail-grid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--bg-muted);
+    }
+
+    @media (max-width: 768px) {
+      .hero-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="brand">
+        <span class="brand-name">CLAU <span>SEMIJOIAS</span></span>
+        <span class="brand-sub">Elegância &amp; Brilho Diário</span>
+      </a>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-gold" id="open-cart-btn">
+          Sacola <span class="badge-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-box">
+      <div>
+        <span class="hero-tag">Coleção Clau Semijoias</span>
+        <h1>Peças banhadas selecionadas para realçar cada momento.</h1>
+        <p>Escolha suas semijoias por categoria, monte sua sacola e envie o pedido direto para o nosso WhatsApp com praticidade.</p>
+        <div class="nav-actions">
+          <a href="#catalogo" class="btn btn-dark">Ver Catálogo</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Atendimento via WhatsApp</h3>
+        <p>Tire dúvidas, confirme disponibilidade e finalize seu pedido diretamente com a Clau Semijoias.</p>
+        <a id="hero-whatsapp-link" href="https://wa.me/5566996895835?text=Ol%C3%A1%2C%20gostaria%20de%20ver%20as%20semijoias%20da%20Clau%20Semijoias!" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="width: 100%;">
+          Chamar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container catalog-section" id="catalogo">
+    <div class="controls">
+      <div class="controls-top">
+        <div class="categories" id="category-filters">
+          <button type="button" class="cat-btn active" data-category="Todas">Todas</button>
+          <button type="button" class="cat-btn" data-category="Anéis">Anéis</button>
+          <button type="button" class="cat-btn" data-category="Brincos">Brincos</button>
+          <button type="button" class="cat-btn" data-category="Colares">Colares</button>
+          <button type="button" class="cat-btn" data-category="Pulseiras">Pulseiras</button>
+          <button type="button" class="cat-btn" data-category="Conjuntos">Conjuntos</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="search-input" placeholder="Buscar peça por nome ou categoria..." />
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" id="products-grid"></div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Clau Semijoias</strong> — WhatsApp: <span id="footer-phone-display">+55 66 99689-5835</span>
+      </div>
+      <div class="nav-actions">
+        <a id="footer-whatsapp-link" href="https://wa.me/5566996895835" target="_blank" rel="noopener noreferrer" class="btn">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sacola Lateral -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="cart-drawer" aria-label="Sacola de compras">
+    <div class="drawer-header">
+      <h2 class="brand-font" style="font-size: 1.6rem;">Sua Sacola</h2>
+      <button type="button" class="close-btn" id="close-cart-btn" aria-label="Fechar sacola">&times;</button>
+    </div>
+    <div class="drawer-body" id="cart-items-container"></div>
+    <div class="drawer-footer">
+      <div class="cart-total-row">
+        <span>Total estimado</span>
+        <span id="cart-total">R$ 0,00</span>
+      </div>
+      <a id="checkout-whatsapp-link" href="https://wa.me/5566996895835" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="width: 100%;">
+        Finalizar Pedido no WhatsApp
+      </a>
+      <a id="checkout-fallback-link" href="https://wa.me/5566996895835" target="_blank" rel="noopener noreferrer" class="fallback-link"></a>
+    </div>
+  </aside>
+
+  <!-- Modal de Detalhes do Produto -->
+  <div class="modal-backdrop" id="detail-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="brand-font" id="detail-title" style="font-size: 1.7rem;">Detalhes da Peça</h2>
+        <button type="button" class="close-btn" id="close-detail-btn" aria-label="Fechar detalhes">&times;</button>
+      </div>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORE_WHATSAPP = "5566996895835";
+    const CART_KEY = "clau_semijoias_cart_v1";
+
+    const DEFAULT_IMAGE =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+          <rect width="600" height="600" fill="#F3EFE8"/>
+          <circle cx="300" cy="270" r="85" fill="none" stroke="#C5A059" stroke-width="6"/>
+          <text x="300" y="410" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#2C2C2C">Clau Semijoias</text>
+          <text x="300" y="448" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#66625B">Semijoia Selecionada</text>
+        </svg>`
+      );
+
+    const CATALOG_PRODUCTS = [
+      {
+        id: "p-colar-bola-prata",
+        name: "Colar de Bola Prata",
+        category: "Colares",
+        price: 120.0,
+        description: "Corrente delicada com pingente esférico prateado, brilho discreto e elegante para o dia a dia.",
+        image: "788f169c-2bbf-4c4d-86ef-6df5c79458f9.jpeg",
+        fallbackImage: "foto1.jpg"
+      }
+    ];
+
+    const memoryStorage = {};
+
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        memoryStorage[key] = value;
+      }
+    }
+
+    function formatBRL(value) {
+      const num = Number(value) || 0;
+      return num.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function buildWhatsAppUrl(message) {
+      const cleanPhone = STORE_WHATSAPP.replace(/\D/g, "");
+      if (!message) {
+        return `https://wa.me/${cleanPhone}`;
+      }
+      return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+    }
+
+    function handleImageError(imgEl, fallbackSrc) {
+      if (!imgEl) return;
+      const step = Number(imgEl.dataset.errStep || "0");
+      if (step === 0 && fallbackSrc) {
+        imgEl.dataset.errStep = "1";
+        imgEl.src = fallbackSrc;
+        return;
+      }
+      imgEl.dataset.errStep = "2";
+      imgEl.src = DEFAULT_IMAGE;
+    }
+
+    function loadCart() {
+      const raw = safeGetStorage(CART_KEY);
+      if (!raw) return [];
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCart(cart) {
+      safeSetStorage(CART_KEY, JSON.stringify(cart));
+    }
+
+    let cart = loadCart();
+    let selectedCategory = "Todas";
+    let searchTerm = "";
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      if (!grid) return;
+
+      const filtered = CATALOG_PRODUCTS.filter((item) => {
+        const matchCat = selectedCategory === "Todas" || item.category === selectedCategory;
+        const term = searchTerm.trim().toLowerCase();
+        const matchSearch =
+          !term ||
+          item.name.toLowerCase().includes(term) ||
+          item.category.toLowerCase().includes(term) ||
+          (item.description && item.description.toLowerCase().includes(term));
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Nenhuma semijoia encontrada para este filtro.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="card">
+            <div class="card-img-wrap" onclick="window.openDetailModal('${item.id}')">
+              <span class="card-cat">${item.category}</span>
+              <img src="${item.image || DEFAULT_IMAGE}" alt="${item.name}" onerror="window.handleImageError(this, '${item.fallbackImage || ""}')" />
+            </div>
+            <div class="card-body">
+              <h3 class="card-title" onclick="window.openDetailModal('${item.id}')">${item.name}</h3>
+              <p class="card-desc">${item.description || ""}</p>
+              <div class="card-price">${formatBRL(item.price)}</div>
+              <div class="card-actions">
+                <button type="button" class="btn" onclick="window.openDetailModal('${item.id}')">Detalhes</button>
+                <button type="button" class="btn btn-gold" onclick="window.addToCart('${item.id}')">Adicionar</button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function addToCart(productId) {
+      const prod = CATALOG_PRODUCTS.find((p) => p.id === productId);
+      if (!prod) return;
+      const existing = cart.find((c) => c.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: prod.id,
+          name: prod.name,
+          price: Number(prod.price) || 0,
+          image: prod.image || DEFAULT_IMAGE,
+          fallbackImage: prod.fallbackImage || "",
+          qty: 1
+        });
+      }
+      saveCart(cart);
+      updateCartUI();
+      openCart();
+    }
+
+    function changeCartQty(productId, delta) {
+      const idx = cart.findIndex((c) => c.id === productId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart(cart);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById("cart-count");
+      const totalEl = document.getElementById("cart-total");
+      const container = document.getElementById("cart-items-container");
+      const checkoutLink = document.getElementById("checkout-whatsapp-link");
+      const fallbackLink = document.getElementById("checkout-fallback-link");
+
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalValue = cart.reduce((acc, item) => acc + item.qty * (Number(item.price) || 0), 0);
+
+      if (countEl) countEl.textContent = String(totalQty);
+      if (totalEl) totalEl.textContent = formatBRL(totalValue);
+
+      if (container) {
+        if (cart.length === 0) {
+          container.innerHTML = `<div class="empty-state">Sua sacola está vazia. Escolha uma peça do catálogo!</div>`;
+        } else {
+          container.innerHTML = cart
+            .map(
+              (item) => `
+              <div class="cart-item">
+                <img src="${item.image || DEFAULT_IMAGE}" alt="${item.name}" onerror="window.handleImageError(this, '${item.fallbackImage || ""}')" />
+                <div class="cart-item-info">
+                  <div class="cart-item-title">${item.name}</div>
+                  <div class="cart-item-price">${formatBRL(item.price)}</div>
+                  <div class="qty-controls">
+                    <button type="button" class="qty-btn" onclick="window.changeCartQty('${item.id}', -1)">-</button>
+                    <span>${item.qty}</span>
+                    <button type="button" class="qty-btn" onclick="window.changeCartQty('${item.id}', 1)">+</button>
+                  </div>
+                </div>
+              </div>
+            `
+            )
+            .join("");
+        }
+      }
+
+      if (checkoutLink) {
+        if (cart.length === 0) {
+          const baseMsg = "Olá Clau Semijoias! Gostaria de ver as peças disponíveis.";
+          const url = buildWhatsAppUrl(baseMsg);
+          checkoutLink.href = url;
+          if (fallbackLink) {
+            fallbackLink.href = url;
+            fallbackLink.textContent = "Abrir link direto do WhatsApp";
+          }
+        } else {
+          const lines = cart.map(
+            (item) => `- ${item.qty}x ${item.name} (${formatBRL(item.price * item.qty)})`
+          );
+          const msg = `Olá Clau Semijoias! Gostaria de finalizar este pedido:\n\n${lines.join("\n")}\n\nTotal estimado: ${formatBRL(totalValue)}`;
+          const url = buildWhatsAppUrl(msg);
+          checkoutLink.href = url;
+          if (fallbackLink) {
+            fallbackLink.href = url;
+            fallbackLink.textContent = "Caso não abra automaticamente, clique aqui para ir ao WhatsApp";
+          }
+        }
+      }
+    }
+
+    function openCart() {
+      const drawer = document.getElementById("cart-drawer");
+      const backdrop = document.getElementById("drawer-backdrop");
+      if (drawer) drawer.classList.add("open");
+      if (backdrop) backdrop.classList.add("open");
+    }
+
+    function closeCart() {
+      const drawer = document.getElementById("cart-drawer");
+      const backdrop = document.getElementById("drawer-backdrop");
+      if (drawer) drawer.classList.remove("open");
+      if (backdrop) backdrop.classList.remove("open");
+    }
+
+    function openDetailModal(productId) {
+      const prod = CATALOG_PRODUCTS.find((p) => p.id === productId);
+      if (!prod) return;
+      const modal = document.getElementById("detail-modal");
+      const titleEl = document.getElementById("detail-title");
+      const contentEl = document.getElementById("detail-content");
+
+      if (titleEl) titleEl.textContent = prod.name;
+      if (contentEl) {
+        const directMsg = `Olá Clau Semijoias! Tenho interesse na peça: ${prod.name} (${formatBRL(prod.price)}).`;
+        const directUrl = buildWhatsAppUrl(directMsg);
+        contentEl.innerHTML = `
+          <div class="detail-grid">
+            <img src="${prod.image || DEFAULT_IMAGE}" alt="${prod.name}" onerror="window.handleImageError(this, '${prod.fallbackImage || ""}')" />
+            <div>
+              <span class="hero-tag">${prod.category}</span>
+              <h3 style="font-size: 1.8rem; margin-bottom: 8px;">${prod.name}</h3>
+              <div class="card-price" style="font-size: 1.35rem;">${formatBRL(prod.price)}</div>
+              <p style="color: var(--text-soft); margin-bottom: 18px;">${prod.description || "Peça selecionada da Clau Semijoias."}</p>
+              <div class="nav-actions">
+                <button type="button" class="btn btn-gold" onclick="window.addToCart('${prod.id}'); window.closeDetailModal();">Adicionar à Sacola</button>
+                <a href="${directUrl}" target="_blank" rel="noopener noreferrer" class="btn">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      if (modal) modal.classList.add("open");
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById("detail-modal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    window.handleImageError = handleImageError;
+    window.openDetailModal = openDetailModal;
+    window.closeDetailModal = closeDetailModal;
+    window.addToCart = addToCart;
+    window.changeCartQty = changeCartQty;
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const heroWa = document.getElementById("hero-whatsapp-link");
+      const footerWa = document.getElementById("footer-whatsapp-link");
+      if (heroWa) heroWa.href = buildWhatsAppUrl("Olá Clau Semijoias! Gostaria de conhecer as peças.");
+      if (footerWa) footerWa.href = buildWhatsAppUrl("Olá Clau Semijoias! Preciso de atendimento.");
+
+      const closeDetailBtn = document.getElementById("close-detail-btn");
+      if (closeDetailBtn) closeDetailBtn.addEventListener("click", closeDetailModal);
+
+      const detailModal = document.getElementById("detail-modal");
+      if (detailModal) {
+        detailModal.addEventListener("click", function (e) {
+          if (e.target === detailModal) closeDetailModal();
+        });
+      }
+
+      const openCartBtn = document.getElementById("open-cart-btn");
+      const closeCartBtn = document.getElementById("close-cart-btn");
+      const drawerBackdrop = document.getElementById("drawer-backdrop");
+      if (openCartBtn) openCartBtn.addEventListener("click", openCart);
+      if (closeCartBtn) closeCartBtn.addEventListener("click", closeCart);
+      if (drawerBackdrop) drawerBackdrop.addEventListener("click", closeCart);
+
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedCategory = btn.getAttribute("data-category") || "Todas";
+          renderProducts();
+        });
+      });
+
+      const searchInput = document.getElementById("search-input");
+      if (searchInput) {
+        searchInput.addEventListener("input", function (e) {
+          searchTerm = e.target.value || "";
+          renderProducts();
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeDetailModal();
+          closeCart();
+        }
+      });
+
+      renderProducts();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
